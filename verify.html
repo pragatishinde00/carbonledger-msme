@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a CarbonLedger passport</title>
+<meta name="description" content="Check original bill files against a CarbonLedger Buyer Passport. Files are hashed inside your browser and never uploaded.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/design.css?v=20261220b">
+</head>
+<body>
+<div class="land-wrap">
+  <header class="land-head"><a href="index.html" class="row" style="text-decoration:none;color:inherit"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="a" width="64" height="64" rx="16"/><path class="b" d="M14 46c0-17 11-28 31-30-1 18-11 30-29 30z"/><path d="M14 52h36" stroke="var(--teal-300)" stroke-width="3" stroke-linecap="round"/><path d="M40 38l4 4 8-9" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong style="font-size:var(--fs-l)">CarbonLedger</strong></a></header>
+  <main id="main" class="stack" style="padding-bottom:var(--space-8)">
+    <h1>Verify a passport</h1>
+    <div class="privacy"><span>Privacy: the files you drop here are hashed (SHA-256) inside your browser. They are not uploaded anywhere.</span></div>
+    <section class="card stack" id="info" aria-live="polite"><div class="page-loader" style="min-height:7rem" role="status"><span class="spinner lg" aria-hidden="true"></span><span>Checking passport…</span></div></section>
+    <section class="card stack" id="check" hidden>
+      <h2>Check original files</h2>
+      <div class="dropzone" id="dz"><p style="margin:0">Drop the original bill / receipt / CSV files here</p><label class="btn primary" for="files">Choose files</label><input class="sr-only" type="file" id="files" multiple></div>
+      <div id="res" aria-live="polite"></div>
+    </section>
+    <section class="card stack" id="manual" hidden>
+      <h2>Passport not found</h2>
+      <p class="muted">We could not find a passport with that ID. If you received the passport <strong>JSON file</strong> from the supplier, load it below to verify the evidence.</p>
+      <label class="btn" for="pj">Load passport JSON</label><input class="sr-only" id="pj" type="file" accept=".json,application/json">
+    </section>
+  </main>
+</div>
+<script type="module">
+import { repo, ready } from './js/data/repository.js?v=20261220b';
+import { matchDocuments, payloadHash } from './js/core/passport.js?v=20261220b';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sha = async (buf) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map((b) => b.toString(16).padStart(2, '0')).join('');
+let passport = null;
+const show = async (p, source) => {
+  passport = p; $('#manual').hidden = true; $('#check').hidden = false;
+  const calc = await payloadHash(p, (b) => sha(b)), okInt = p.integrity && p.integrity.value === calc;
+  $('#info').innerHTML = `<div class="row between"><div><h2 style="margin:0">${esc(p.company.name)}</h2><div class="muted">${esc(p.period.label)} · ID <span class="hash">${esc(p.id)}</span></div></div><span class="badge ${okInt ? 'ok' : 'bad'}">${okInt ? 'Passport data intact' : 'Passport data was altered'}</span></div>
+  <div class="grid"><div class="kpi"><span class="label">Total</span><span class="value">${p.emissions.total_tCO2e.toFixed(2)}</span><span class="unit">tCO₂e</span></div><div class="kpi"><span class="label">Scope 1</span><span class="value">${p.emissions.scope1_tCO2e.toFixed(2)}</span></div><div class="kpi"><span class="label">Scope 2</span><span class="value">${p.emissions.scope2_tCO2e.toFixed(2)}</span></div><div class="kpi"><span class="label">Scope 3</span><span class="value">${p.emissions.scope3_tCO2e.toFixed(2)}</span></div><div class="kpi"><span class="label">Data quality</span><span class="value">${p.dataQuality.score}/100</span></div></div>
+  <p class="small muted">Factor version ${esc(p.factorVersion)} · generated ${esc(p.generatedAt.slice(0, 10))} · ${p.documents.length} source documents · source: ${esc(source)}</p><div class="alert warn small">${esc(p.statement)}</div>`;
+};
+const check = async (files) => {
+  if (!files.length) return;
+  $('#res').innerHTML = `<div class="page-loader" style="min-height:5rem" role="status"><span class="spinner lg" aria-hidden="true"></span><span>Hashing ${files.length} file${files.length === 1 ? '' : 's'} inside your browser…</span></div>`;
+  const hashes = []; for (const f of files) hashes.push({ name: f.name, sha256: await sha(await f.arrayBuffer()) });
+  const { results, unknown } = matchDocuments(passport.documents, hashes);
+  const matched = results.filter((r) => r.match).length;
+  $('#res').innerHTML = `<div class="alert ${matched === results.length ? 'ok' : 'info'}"><strong>${matched} of ${results.length}</strong> passport documents matched the files you provided.</div>
+  <div class="table-wrap"><table class="cards"><thead><tr><th>Document in passport</th><th>Result</th><th>Your file</th></tr></thead><tbody>${results.map((r) => `<tr><td data-label="Document">${esc(r.name)}<div class="hash muted">${esc(r.sha256.slice(0, 20))}…</div></td><td data-label="Result"><span class="badge ${r.match ? 'ok' : 'warn'}" data-result="${r.match ? 'MATCH' : 'NOT PROVIDED'}">${r.match ? 'MATCH' : 'NOT PROVIDED'}</span></td><td data-label="Your file">${esc(r.matchedFile || '—')}</td></tr>`).join('')}${unknown.map((u) => `<tr><td data-label="Document">—</td><td data-label="Result"><span class="badge bad" data-result="NO MATCH">NO MATCH</span></td><td data-label="Your file">${esc(u.name)}<div class="small muted">This file's fingerprint is not in the passport. It may have been changed or is a different document.</div></td></tr>`).join('')}</tbody></table></div>`;
+};
+(async () => {
+  await ready; const id = new URLSearchParams(location.search).get('id');
+  const pub = id ? await repo.passports.getPublic(id) : null;
+  if (pub) await show(pub, 'verified registry'); else { $('#info').innerHTML = `<p>${id ? 'No passport with ID <span class="hash">' + esc(id) + '</span> was found.' : 'Open the verify link from the passport PDF (QR code) or load its JSON file.'}</p>`; $('#manual').hidden = false; }
+  const f = $('#files'); f.onchange = () => check([...f.files]); const dz = $('#dz');
+  ['dragenter', 'dragover'].forEach((e) => dz.addEventListener(e, (ev) => { ev.preventDefault(); dz.classList.add('over'); })); ['dragleave', 'drop'].forEach((e) => dz.addEventListener(e, (ev) => { ev.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', (e) => check([...e.dataTransfer.files]));
+  $('#pj').onchange = async (e) => { try { await show(JSON.parse(await e.target.files[0].text()), 'loaded JSON file'); } catch { $('#info').innerHTML = '<div class="alert bad">That file is not a valid passport JSON.</div>'; } };
+})();
+</script>
+</body>
+</html>

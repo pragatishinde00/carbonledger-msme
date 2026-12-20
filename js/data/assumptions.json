@@ -1,0 +1,18 @@
+{
+  "note": "Editable planning assumptions. Indicative values for screening only, not engineering quotes.",
+  "global": {"discountRate":0.12,"tariffEscalation":0.03,"operatingHours":6000,"targetPf":0.99,"dgKwhPerLitre":3.0,"degradation":0.005,"solarOpexPct":0.01},
+  "solarYieldKwhPerKwYear": {"Maharashtra":1450,"Gujarat":1550,"Tamil Nadu":1500,"Karnataka":1500,"Rajasthan":1600,"Uttar Pradesh":1400,"Punjab":1400,"Delhi":1400,"default":1400},
+  "upgrades": {
+    "solar":   {"name":"Rooftop solar (own capex)","kind":"solar","capexPerKw":50000,"life":25,"confidence":"high","source":"Indicative MNRE/market benchmark for commercial rooftop, 2025"},
+    "resco":   {"name":"Rooftop solar (RESCO / PPA)","kind":"resco","capexPerKw":0,"ppaRate":4.5,"life":15,"confidence":"medium","source":"Typical PPA tariff Rs 4-5/kWh; negotiate"},
+    "apfc":    {"name":"APFC capacitor bank (fix power factor)","kind":"apfc","capexPerKvar":900,"life":10,"confidence":"high","source":"Indicative vendor range Rs 700-1200/kVAR"},
+    "vfd":     {"name":"Variable-speed drives on motors/compressors","kind":"efficiency","applicableShare":0.30,"savingPct":0.22,"capexPerKw":7000,"life":10,"confidence":"medium","source":"BEE motor-system studies suggest 15-30% on variable loads"},
+    "motors":  {"name":"IE3/IE4 premium-efficiency motors","kind":"efficiency","applicableShare":0.40,"savingPct":0.04,"capexPerKw":9000,"life":12,"confidence":"medium","source":"IE3/IE4 vs older IE1 typically 3-6% efficiency gain"},
+    "led":     {"name":"LED lighting retrofit","kind":"efficiency","applicableShare":0.06,"savingPct":0.55,"capexPerKw":30000,"life":8,"confidence":"high","source":"BEE/EESL programmes: 50-60% lighting energy saving"},
+    "air":     {"name":"Compressed-air leak fixing","kind":"efficiency","applicableShare":0.15,"savingPct":0.20,"capexPerKw":3000,"life":5,"confidence":"medium","source":"Leaks commonly waste 20-30% of compressor output"},
+    "dgshift": {"name":"Shift DG hours to grid/solar","kind":"dgshift","shiftShare":0.7,"capexPerYear":0,"life":5,"confidence":"medium","source":"Grid is usually far cheaper than DG; needs reliable supply"},
+    "swh":     {"name":"Solar water heating","kind":"fuel","fuelType":"lpg","savingPct":0.4,"capex":150000,"life":15,"confidence":"low","source":"Indicative; applies where hot water uses LPG"},
+    "whr":     {"name":"Waste-heat recovery","kind":"fuel","fuelType":"furnace_oil","savingPct":0.12,"capex":600000,"life":12,"confidence":"low","source":"Indicative; applies to furnace/boiler flue heat"},
+    "tod":     {"name":"Shift load out of peak (ToD)","kind":"tod","shiftShare":0.3,"capex":0,"life":10,"confidence":"medium","source":"Depends on ToD surcharge on the bill"}
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "nav.home": "Home", "nav.upload": "Upload & Review", "nav.records": "Records", "nav.dashboard": "Emissions Dashboard", "nav.simulator": "Savings Simulator", "nav.upgrades": "Upgrade Checklist", "nav.passport": "Buyer Passport", "nav.team": "Team & Roles", "nav.settings": "Company Settings", "nav.help": "Help & FAQ", "nav.buyer": "My Suppliers", "nav.admin": "Admin Panel",
+ "role.owner": "MSME Owner", "role.accountant": "Accountant", "role.buyer": "Buyer (corporate / exporter)", "role.admin": "Admin",
+ "theme.system": "System", "theme.light": "Light", "theme.dark": "Dark",
+ "kind.electricity": "Electricity bill", "kind.fuel": "Fuel purchase", "kind.purchase": "Material purchase", "kind.log": "Edit log",
+ "st.planned": "planned", "st.in_progress": "in progress", "st.done": "done",
+ "up.solar": "Rooftop solar (own capex)", "up.resco": "Rooftop solar (RESCO / PPA)", "up.apfc": "APFC capacitor bank (fix power factor)", "up.vfd": "Variable-speed drives on motors/compressors", "up.motors": "IE3/IE4 premium-efficiency motors", "up.led": "LED lighting retrofit", "up.air": "Compressed-air leak fixing", "up.dgshift": "Shift DG hours to grid/solar", "up.swh": "Solar water heating", "up.whr": "Waste-heat recovery", "up.tod": "Shift load out of peak (ToD)"
+}

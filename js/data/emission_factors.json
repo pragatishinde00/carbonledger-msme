@@ -1,0 +1,54 @@
+{
+  "default": "2026.1",
+  "versions": [
+    {
+      "id": "2026.1",
+      "label": "CarbonLedger factor set 2026.1 (CEA v22.0 grid)",
+      "createdAt": "2026-12-19",
+      "factors": {
+        "grid_in": {"value":0.675,"unit":"kgCO2e/kWh","name":"CEA CO2 Baseline Database v22.0, all-India weighted average FY2025-26","url":"https://cea.nic.in/cdm-co2-baseline-database/","year":2026,"notes":"0.675 tCO2/MWh (weighted average incl. renewables, FY2025-26). Confirmed across published summaries of CEA v22.0 (Aug 2026). Earlier versions: v21.0 FY24-25 0.710, v20.0 FY23-24 0.727."},
+        "fuel_diesel": {"value":2.68,"unit":"kgCO2e/L","name":"IPCC 2006 Vol.2 Ch.2 (74.1 kg/GJ, NCV 43 GJ/t, density 0.84)","url":"https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html","year":2006,"notes":"Matches blueprint default."},
+        "fuel_petrol": {"value":2.31,"unit":"kgCO2e/L","name":"IPCC 2006 Vol.2 Ch.2 (69.3 kg/GJ, NCV 44.3 GJ/t, density 0.74)","url":"https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html","year":2006,"notes":""},
+        "fuel_lpg": {"value":2.98,"unit":"kgCO2e/kg","name":"IPCC 2006 Vol.2 Ch.2 (63.1 kg/GJ, NCV 47.3 GJ/t)","url":"https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html","year":2006,"notes":""},
+        "fuel_png": {"value":1.93,"unit":"kgCO2e/SCM","name":"IPCC 2006 Vol.2 Ch.2 (56.1 kg/GJ) with assumed NCV 0.0344 GJ/SCM","url":"https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html","year":2006,"notes":"NCV of Indian PNG varies; verify with supplier."},
+        "fuel_coal": {"value":1.85,"unit":"kgCO2e/kg","name":"IPCC 2006 sub-bituminous (96.1 kg/GJ) with assumed NCV 19.3 GJ/t","url":"https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html","year":2006,"notes":"Indian coal grades vary widely; approximate."},
+        "fuel_furnace_oil": {"value":2.97,"unit":"kgCO2e/L","name":"IPCC 2006 residual fuel oil (77.4 kg/GJ, NCV 40.4 GJ/t, density 0.95)","url":"https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html","year":2006,"notes":""},
+        "mat_steel": {"value":2.1,"unit":"kgCO2e/kg","name":"Approximate cradle-to-gate, UK DESNZ/ICE-style material factors","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":"Indicative; Indian BF-BOF steel can be higher."},
+        "mat_aluminium": {"value":9.2,"unit":"kgCO2e/kg","name":"Approximate, UK DESNZ/ICE-style","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":"Indian primary aluminium is more coal-heavy."},
+        "mat_copper": {"value":3.8,"unit":"kgCO2e/kg","name":"Approximate, UK DESNZ/ICE-style","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":""},
+        "mat_plastics": {"value":3.1,"unit":"kgCO2e/kg","name":"Approximate, UK DESNZ average plastics","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":""},
+        "mat_paper": {"value":1.1,"unit":"kgCO2e/kg","name":"Approximate, UK DESNZ paper/board","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":""},
+        "mat_chemicals": {"value":1.8,"unit":"kgCO2e/kg","name":"Approximate generic chemicals","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":"Very product specific."},
+        "mat_cement": {"value":0.93,"unit":"kgCO2e/kg","name":"Approximate, UK DESNZ/ICE-style","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":""},
+        "mat_glass": {"value":1.4,"unit":"kgCO2e/kg","name":"Approximate, UK DESNZ/ICE-style","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":""},
+        "mat_rubber": {"value":2.8,"unit":"kgCO2e/kg","name":"Approximate, ICE-style","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":""},
+        "mat_textiles": {"value":8.0,"unit":"kgCO2e/kg","name":"Approximate yarn/fabric, ICE-style","url":"https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting","year":2025,"notes":"Fibre dependent."},
+        "mat_electronics": {"value":0,"unit":"kgCO2e/kg","name":"Not available (spend-based only)","url":"","year":2025,"notes":"Use spend-based factor."},
+        "mat_logistics": {"value":0,"unit":"kgCO2e/kg","name":"Not available (spend-based only)","url":"","year":2025,"notes":"Use spend-based factor."},
+        "mat_other": {"value":0,"unit":"kgCO2e/kg","name":"Not available (spend-based only)","url":"","year":2025,"notes":""},
+        "spend_steel": {"value":0.0042,"unit":"kgCO2e/INR","name":"Illustrative spend-based factor (EPA USEEIO style, converted)","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_aluminium": {"value":0.0050,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_copper": {"value":0.0040,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_plastics": {"value":0.0045,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_paper": {"value":0.0030,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_chemicals": {"value":0.0040,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_cement": {"value":0.0060,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_glass": {"value":0.0040,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_rubber": {"value":0.0035,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_textiles": {"value":0.0040,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_electronics": {"value":0.0020,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_logistics": {"value":0.0025,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"},
+        "spend_other": {"value":0.0025,"unit":"kgCO2e/INR","name":"Illustrative spend-based","url":"https://www.epa.gov/climateleadership/scope-3-inventory-guidance","year":2025,"notes":"Illustrative"}
+      }
+    },
+    {
+      "id": "blueprint-0.1",
+      "label": "Blueprint defaults (alternative)",
+      "createdAt": "2026-12-19",
+      "factors": {
+        "grid_in": {"value":0.675,"unit":"kgCO2e/kWh","name":"Blueprint default, labelled CEA v22.0","url":"https://cea.nic.in/cdm-co2-baseline-database/","year":2026,"notes":"Same value as 2026.1."},
+        "fuel_diesel": {"value":2.68,"unit":"kgCO2e/L","name":"Blueprint default","url":"","year":2026,"notes":""}
+      }
+    }
+  ]
+}

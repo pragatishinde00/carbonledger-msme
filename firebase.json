@@ -1,0 +1,65 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "site": "carbonledger",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".git/**",
+      ".gitignore",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "firestore-debug.log",
+      "**/node_modules/**",
+      "tests/**",
+      "tools/**",
+      "docs/**",
+      "samples/**",
+      "test_pdfs/**",
+      "test-results/**",
+      "playwright-report/**",
+      "package.json",
+      "package-lock.json",
+      "playwright.config.mjs",
+      "start.bat",
+      "*.md",
+      "*.log"
+    ],
+    "headers": [
+      {
+        "source": "vendor/**/*.@(js|mjs|css|woff2|svg|png|wasm|gz)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=604800" }
+        ]
+      },
+      {
+        "source": "**/*.@(html|js|mjs|css)",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        ]
+      }
+    ]
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099,
+      "host": "127.0.0.1"
+    },
+    "firestore": {
+      "port": 8080,
+      "host": "127.0.0.1"
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000,
+      "host": "127.0.0.1"
+    },
+    "singleProjectMode": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "note": "Sample files for a fictional MSME. Not real bills.",
+ "files": [
+  "electricity/bill_2025-04.pdf",
+  "electricity/bill_2025-05.pdf",
+  "electricity/bill_2025-06.pdf",
+  "electricity/bill_2025-07.pdf",
+  "electricity/bill_2025-08.pdf",
+  "electricity/bill_2025-09.pdf",
+  "electricity/bill_2025-10.pdf",
+  "electricity/bill_2025-11.pdf",
+  "electricity/bill_2025-12.pdf",
+  "electricity/bill_2026-01.pdf",
+  "electricity/bill_2026-02.pdf",
+  "electricity/bill_2026-03.pdf",
+  "fuel/diesel_2025-04-17.pdf",
+  "fuel/diesel_2025-05-20.pdf",
+  "fuel/diesel_2025-06-09.pdf",
+  "fuel/diesel_2025-07-15.pdf",
+  "fuel/diesel_2025-08-17.pdf",
+  "fuel/diesel_2025-09-14.pdf",
+  "fuel/diesel_2025-10-13.pdf",
+  "fuel/diesel_2025-11-19.pdf",
+  "fuel/diesel_2025-12-10.pdf",
+  "fuel/diesel_2026-01-14.pdf",
+  "fuel/diesel_2026-02-09.pdf",
+  "fuel/diesel_2026-03-09.pdf",
+  "tally_purchases_FY2025-26.csv"
+ ]
+}

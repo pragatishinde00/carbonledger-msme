@@ -1,0 +1,9 @@
+{
+  "categories": ["steel","aluminium","copper","plastics","paper","chemicals","cement","glass","rubber","textiles","electronics","logistics","other"],
+  "prefixes": {
+    "72":"steel","73":"steel","74":"copper","76":"aluminium","39":"plastics","40":"rubber","47":"paper","48":"paper","49":"paper",
+    "28":"chemicals","29":"chemicals","32":"chemicals","34":"chemicals","38":"chemicals","25":"cement","68":"cement","69":"cement","70":"glass",
+    "50":"textiles","51":"textiles","52":"textiles","53":"textiles","54":"textiles","55":"textiles","56":"textiles","57":"textiles","58":"textiles","59":"textiles","60":"textiles","61":"textiles","62":"textiles","63":"textiles",
+    "85":"electronics","84":"other","87":"other","9965":"logistics","9967":"logistics","9968":"logistics"
+  }
+}
