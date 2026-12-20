@@ -2,7 +2,7 @@
 // Project: CarbonLedger MSME (carbonledger-msme) | Region: asia-south1 (Mumbai)
 // NEVER enable billing, Blaze, Storage, Functions, RTDB, FCM, or Analytics.
 export const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyAgsmwf96M85fEZjqYGT9-nnDTcvCAc6H4',
+  apiKey: '$#@@$#&************************',
   authDomain: 'carbonledger-msme.firebaseapp.com',
   projectId: 'carbonledger-msme',
   storageBucket: 'carbonledger-msme.firebasestorage.app',
